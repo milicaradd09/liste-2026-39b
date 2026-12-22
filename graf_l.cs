@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -218,6 +218,53 @@ namespace liste_2026_39b
             }
             return null;
         }
+        public string Dajkstra(int poc)
+        {
+            string rez = "";
+            int n = cvor.Length;
+            int[] T = new int[n];
+            bool[] posecen = new bool[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                T[i] = int.MaxValue;
+                posecen[i] = false;
+            }
+            T[poc] = 0;
+
+            for (int korak = 0; korak < n; korak++)
+            {
+                int u = -1;
+                int min = int.MaxValue;
+                for (int i = 0; i < n; i++)
+                {
+                    if (!posecen[i] && T[i] < min)
+                    {
+                        min = T[i];
+                        u = i;
+                    }
+                }
+
+                if (u == -1) break;
+                posecen[u] = true;
+
+                foreach (grana g in lista[u])
+                {
+                    if (!posecen[g.kraj] && T[u] + g.tezina < T[g.kraj])
+                    {
+                        T[g.kraj] = T[u] + g.tezina;
+                    }
+                }
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                rez += $"Cvor {i} {cvor[i]} Tezina {T[i]}\n";
+            }
+
+            return rez;
+        }
+        
     }
 }
   
