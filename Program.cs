@@ -29,6 +29,7 @@ namespace liste_2026_39b
                 Console.WriteLine("9: Dajkstra");
                 Console.WriteLine("10: BF");
                 Console.WriteLine("11: Kruskal");
+                Console.WriteLine("12: Prim");
                 Console.WriteLine("0: Kraj");
                 n = Convert.ToInt32(Console.ReadLine());
                 switch (n)
@@ -90,6 +91,14 @@ namespace liste_2026_39b
                                 Console.WriteLine(novi.Kruskal());
                             }
                             break;
+                    case 12:
+                        if (novi != null)
+                        {
+                            Console.WriteLine("Koji je pocetni cvor?");
+                            int poc = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine(novi.Prim(poc));
+                        }
+                        break;
                     default:
                         break;
                 }
