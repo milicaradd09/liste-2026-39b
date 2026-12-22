@@ -264,7 +264,61 @@ namespace liste_2026_39b
 
             return rez;
         }
-        
+        public string Prim(int poc)
+        {
+            string rez = "";
+            int n = cvor.Length;
+            bool[] uStablu = new bool[n];
+            int[] minTezina = new int[n];
+            int[] roditelj = new int[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                uStablu[i] = false;
+                minTezina[i] = int.MaxValue;
+                roditelj[i] = -1;
+            }
+            minTezina[poc] = 0;
+
+            for (int korak = 0; korak < n; korak++)
+            {
+                int u = -1;
+                int min = int.MaxValue;
+                for (int i = 0; i < n; i++)
+                {
+                    if (!uStablu[i] && minTezina[i] < min)
+                    {
+                        min = minTezina[i];
+                        u = i;
+                    }
+                }
+
+                if (u == -1) break;
+                uStablu[u] = true;
+
+                foreach (grana g in lista[u])
+                {
+                    if (!uStablu[g.kraj] && g.tezina < minTezina[g.kraj])
+                    {
+                        minTezina[g.kraj] = g.tezina;
+                        roditelj[g.kraj] = u;
+                    }
+                }
+            }
+
+            int ukupnaTezina = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (roditelj[i] != -1)
+                {
+                    rez += $"Grana {roditelj[i]} ({cvor[roditelj[i]]}) - {i} ({cvor[i]}) Tezina {minTezina[i]}\n";
+                    ukupnaTezina += minTezina[i];
+                }
+            }
+            rez += $"Ukupna tezina stabla: {ukupnaTezina}\n";
+
+            return rez;
+        }
     }
 }
   
