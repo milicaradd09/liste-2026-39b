@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -66,6 +66,14 @@ namespace liste_2026_39b
                             {
                                 Console.WriteLine("Graf je usmeren");
                             }
+                        }
+                        break;
+                    case 9:
+                        if (novi != null)
+                        {
+                            Console.WriteLine("Koji je pocetni cvor?");
+                            int poc = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine(novi.Dijkstra(poc));
                         }
                         break;
                     case 10:
